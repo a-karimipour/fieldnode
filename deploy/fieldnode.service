@@ -1,0 +1,16 @@
+[Unit]
+Description=FieldNode Modbus to MQTT monitor
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/local/bin/fieldnode
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
