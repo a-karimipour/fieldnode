@@ -1,0 +1,18 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: docker compose up -d --build
+      - run: sh deploy/recovery.sh
+      - if: always()
+        run: docker compose logs && docker compose down
