@@ -1,0 +1,19 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    volumes:
+      - ./deploy/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "127.0.0.1:1883:1883"
+  sensor:
+    build: .
+    entrypoint: ["/simulator"]
+    command: ["-listen", ":1502"]
+    ports:
+      - "127.0.0.1:1502:1502"
+  node:
+    build: .
+    depends_on: [broker, sensor]
+    command: ["-sensor", "sensor:1502", "-broker", "tcp://broker:1883", "-listen", ":8080"]
+    ports:
+      - "127.0.0.1:8080:8080"
